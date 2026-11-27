@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#ff5722">
+<title>Apna Food</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fff7ed;
+    color: #333;
+}
+
+header {
+    background: linear-gradient(135deg, #ff512f, #dd2476);
+    color: white;
+    text-align: center;
+    padding: 25px 10px;
+}
+
+header h1 {
+    font-size: 34px;
+    margin: 0;
+}
+
+header p {
+    margin-bottom: 0;
+}
+
+nav {
+    background: #7b193d;
+    padding: 13px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 650px;
+    margin: auto;
+    padding: 15px;
+}
+
+h2 {
+    color: #d62828;
+}
+
+.food-card {
+    background: white;
+    padding: 18px;
+    margin: 18px 0;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px #0002;
+}
+
+.food-card h3 {
+    color: #7b2cbf;
+    margin-top: 0;
+}
+
+.food-icon {
+    background: #ffe0b2;
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+    font-size: 55px;
+}
+
+.price {
+    color: #16803c;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+button {
+    background: linear-gradient(90deg, #ff512f, #dd2476);
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:active {
+    opacity: 0.8;
+}
+
+.full {
+    width: 100%;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+}
+
+.qty button {
+    padding: 7px 12px;
+}
+
+.section {
+    background: white;
+    padding: 18px;
+    margin: 20px 0;
+    border-radius: 15px;
+    box-shadow: 0 3px 10px #0001;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.payment {
+    padding: 13px;
+    border: 2px solid #16803c;
+    border-radius: 10px;
+    margin: 10px 0;
+}
+
+.disabled {
+    border: 2px dashed #aaa;
+    color: #888;
+    padding: 13px;
+    border-radius: 10px;
+    text-decoration: line-through;
+}
+
+.total {
+    color: #16803c;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+footer {
+    background: #4a1942;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🍽️ Apna Food</h1>
+    <p>स्वादिष्ट खाना, आपके अपने शहर में!</p>
+    <p>आपका अपना ऑनलाइन फूड स्टोर</p>
+</header>
+
+<nav>
+    <a href="#menu">Menu</a>
+    <a href="#cart">Cart</a>
+    <a href="#checkout">Order</a>
+</nav>
+
+<div class="container">
+
+<h2 id="menu">🍴 हमारा मेन्यू</h2>
+
+<div class="food-card">
+    <div class="food-icon">🍗</div>
+    <h3>Chicken Biryani</h3>
+    <p>स्वादिष्ट चिकन बिरयानी</p>
+    <p class="price">₹120</p>
+    <button class="full" onclick="addCart('Chicken Biryani',120)">
+        Add to Cart +
+    </button>
+</div>
+
+<div class="food-card">
+    <div class="food-icon">🍚</div>
+    <h3>Veg Biryani</h3>
+    <p>ताजी सब्जियों से बनी बिरयानी</p>
+    <p class="price">₹90</p>
+    <button class="full" onclick="addCart('Veg Biryani',90)">
+        Add to Cart +
+    </button>
+</div>
+
+<div class="food-card">
+    <div class="food-icon">🌯</div>
+    <h3>Chicken Roll</h3>
+    <p>गरमा-गरम Chicken Roll</p>
+    <p class="price">₹80</p>
+    <button class="full" onclick="addCart('Chicken Roll',80)">
+        Add to Cart +
+    </button>
+</div>
+
+<div class="section" id="cart">
+    <h2>🛒 आपका Cart</h2>
+
+    <div id="cartItems">
+        आपका Cart खाली है।
+    </div>
+
+    <hr>
+
+    <p>कुल कीमत:</p>
+    <p class="total" id="total">₹0</p>
+</div>
+
+<div class="section" id="checkout">
+    <h2>📦 Customer Details</h2>
+
+    <label>आपका नाम</label>
+    <input type="text" id="customerName"
+    placeholder="अपना नाम लिखें">
+
+    <label>मोबाइल नंबर</label>
+    <input type="tel" id="mobile"
+    placeholder="10 अंकों का मोबाइल नंबर"
+    maxlength="10">
+
+    <label>पूरा पता</label>
+    <textarea id="address"
+    placeholder="घर नंबर, गांव, शहर और पिन कोड"></textarea>
+
+    <h2>💳 Payment Method</h2>
+
+    <div class="payment">
+        <strong>🟢 UPI Payment</strong>
+        <p>Google Pay / PhonePe / Paytm</p>
+        <p>UPI Payment चालू रहेगा।</p>
+        <strong>✓ Active (Gateway जोड़ना बाकी है)</strong>
+    </div>
+
+    <div class="disabled">
+        ❌ Cash on Delivery - अभी बंद है
+    </div>
+
+    <br>
+
+    <button class="full" onclick="placeOrder()">
+        Place Order
+    </button>
+
+    <p style="color:#777;font-size:12px;">
+        अभी यह ऐप डेमो वर्जन है। असली ऑर्डर और
+        पेमेंट के लिए सर्वर और पेमेंट गेटवे जोड़ना होगा।
+    </p>
+</div>
+
+<div class="section">
+    <h2>Apna Food के बारे में</h2>
+    <p>अपने इलाके का खाना ऑनलाइन मंगवाने का आसान तरीका।</p>
+    <p>जल्द ही आपके शहर में उपलब्ध होगा।</p>
+</div>
+
+</div>
+
+<footer>
+    <h3>🍽️ Apna Food</h3>
+    © 2026 Apna Food. All Rights Reserved.
+</footer>
+
+<script>
+
+let cart = [];
+
+function addCart(name, price) {
+    let item = cart.find(x => x.name === name);
+
+    if(item) {
+        item.qty++;
+    } else {
+        cart.push({
+            name: name,
+            price: price,
+            qty: 1
+        });
+    }
+
+    showCart();
+}
+
+function changeQty(name, amount) {
+    let item = cart.find(x => x.name === name);
+
+    if(item) {
+        item.qty += amount;
+
+        if(item.qty <= 0) {
+            cart = cart.filter(x => x.name !== name);
+        }
+    }
+
+    showCart();
+}
+
+function showCart() {
+    let box = document.getElementById("cartItems");
+    let total = 0;
+
+    if(cart.length === 0) {
+        box.innerHTML = "आपका Cart खाली है।";
+    } else {
+        box.innerHTML = "";
+
+        cart.forEach(item => {
+            total += item.price * item.qty;
+
+            box.innerHTML += `
+                <div class="cart-item">
+                    <div>
+                        <strong>${item.name}</strong>
+                        <br>
+                        ₹${item.price} × ${item.qty}
+                    </div>
+
+                    <div class="qty">
+                        <button onclick="changeQty('${item.name}',-1)">−</button>
+                        <button onclick="changeQty('${item.name}',1)">+</button>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    document.getElementById("total").innerText = "₹" + total;
+}
+
+function placeOrder() {
+    if(cart.length === 0) {
+        alert("पहले खाने को Cart में डालिए!");
+        return;
+    }
+
+    let name = document.getElementById("customerName").value.trim();
+    let mobile = document.getElementById("mobile").value.trim();
+    let address = document.getElementById("address").value.trim();
+
+    if(!name || !mobile || !address) {
+        alert("कृपया अपना नाम, मोबाइल नंबर और पता भरें।");
+        return;
+    }
+
+    if(!/^[6-9][0-9]{9}$/.test(mobile)) {
+        alert("सही 10 अंकों का मोबाइल नंबर डालिए।");
+        return;
+    }
+
+    let total = cart.reduce(
+        (sum,item) => sum + item.price * item.qty,0
+    );
+
+    alert(
+        "आपका ऑर्डर डेमो तैयार है!\n\n" +
+        "नाम: " + name +
+        "\nमोबाइल: " + mobile +
+        "\nपता: " + address +
+        "\nकुल बिल: ₹" + total +
+        "\n\nअभी असली ऑर्डर या पेमेंट नहीं भेजा गया है।"
+    );
+}
+
+</script>
+
+</body>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("Apna Food PWA ready"))
+      .catch(error => console.log("PWA error:", error));
+  });
+}
+  </script>
+</html>
